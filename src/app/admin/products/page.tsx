@@ -403,7 +403,7 @@ function LotStatus() {
                   <span className="h-2.5 w-2.5 rounded-full" style={{ background: STATUS_FILL[st as StatusKey] }} />
                   {STATUS[st as StatusKey].label} <span className="text-ink-faint">({group.length})</span>
                 </div>
-                <div className="flex flex-col divide-y divide-hair">{group.map((p) => <StatusRow key={p.id} product={p} />)}</div>
+                <div className="flex flex-col divide-y divide-hair">{group.map((p) => <StatusRow key={p.id} product={p} thumb />)}</div>
               </Panel>
             </div>
           );

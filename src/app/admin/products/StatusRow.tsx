@@ -14,6 +14,7 @@ import { useToast } from '@/state/ToastProvider';
 import { STATUS } from '@/lib/theme';
 import type { StatusKey } from '@/lib/theme';
 import { TicketQr, StatusBadge, cx } from '@/components/ui';
+import { Icon } from '@/components/Icon';
 import { ticketBadgeKey } from '@/domain/services/delivery';
 import { ticketsBehindProduct, lagTarget } from '@/domain/services/tickets';
 import { franchiseOf, orderedQtyOf } from '@/domain/services/catalog';
@@ -27,7 +28,8 @@ import type { Product, ProductStatus } from '@/domain/entities';
 const LOT_STEPS: ProductStatus[] = ['open', 'production', 'shipping', 'arrived', 'delivered'];
 const inputCls = 'w-full rounded-lg border border-subtle bg-surface-3 px-3 py-2.5 text-sm text-ink outline-none focus:border-accent';
 
-export function StatusRow({ product: p }: { product: Product }) {
+/** thumb = โชว์รูปสินค้าหน้าแถว (แท็บ Status หน้า Pre-Order) — หน้าสต๊อกใบพรีมีรูปที่หัวกลุ่มอยู่แล้วจึงไม่เปิด */
+export function StatusRow({ product: p, thumb = false }: { product: Product; thumb?: boolean }) {
   const db = useDatabase();
   const dispatch = useDispatch();
   const { flash } = useToast();
@@ -123,6 +125,13 @@ export function StatusRow({ product: p }: { product: Product }) {
   return (
     <div className="py-2.5">
       <div className="flex items-center gap-3">
+        {thumb && (
+          <button onClick={() => setShowBuyers((o) => !o)} className="h-12 w-12 shrink-0 overflow-hidden rounded-lg border border-subtle bg-surface-3">
+            {p.images?.[0]
+              ? <img src={p.images[0]} alt="" loading="lazy" className="h-full w-full object-cover" />
+              : <div className="grid h-full w-full place-items-center"><Icon name="box" size={16} className="text-primary-soft/25" /></div>}
+          </button>
+        )}
         <button onClick={() => setShowBuyers((o) => !o)} className="min-w-0 flex-1 text-left">
           <div className="flex items-center gap-1.5">
             <span className="truncate text-[13.5px] font-semibold hover:text-primary-soft">{p.series_name}</span>
